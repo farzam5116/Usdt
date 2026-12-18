@@ -1,0 +1,31 @@
+
+name: Compile DUSD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Solidity compiler
+        run: npm install solc@0.8.20
+
+      - name: Compile contract
+        run: |
+          mkdir -p build
+          npx solcjs --bin --abi DemoDollar.sol -o build
+
+      - name: Save compiled files
+        uses: actions/upload-artifact@v4
+        with:
+          name: DUSD-compiled
+          path: build/
