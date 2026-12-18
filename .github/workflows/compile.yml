@@ -22,7 +22,7 @@ jobs:
       - name: Compile contract
         run: |
           mkdir -p build
-          npx solcjs --bin --abi DemoDollar.sol -o build
+          npx solcjs --bin --abi usdt.sol -o build
 
       - name: Save compiled files
         uses: actions/upload-artifact@v4
